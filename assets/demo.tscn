@@ -1,0 +1,120 @@
+[gd_scene load_steps=17 format=3 uid="uid://bdbgm3y10x46n"]
+
+[ext_resource type="Script" uid="uid://svpu0bby128y" path="res://assets/demo.gd" id="1_amuei"]
+[ext_resource type="PackedScene" uid="uid://cj6ldduupjdwn" path="res://assets/kitima.tscn" id="1_s02n5"]
+[ext_resource type="PackedScene" uid="uid://bk4ojxbkjh0uf" path="res://assets/Small Trees.glb" id="3_e6to4"]
+[ext_resource type="PackedScene" uid="uid://buc48m03js2kf" path="res://assets/picture/Brit's House.glb" id="4_xfgwy"]
+[ext_resource type="PackedScene" uid="uid://w4rfl1ajeu77" path="res://assets/picture/House with driveway.glb" id="5_137jn"]
+[ext_resource type="PackedScene" uid="uid://cn886a4kkd4jv" path="res://assets/car/CAR Model.glb" id="6_3xmef"]
+[ext_resource type="PackedScene" uid="uid://dp555u7d0081y" path="res://assets/picture/Cloud.glb" id="6_yqfd4"]
+[ext_resource type="PackedScene" uid="uid://bj4nfj6dp8cbq" path="res://assets/car/Jeep.glb" id="7_ehoep"]
+[ext_resource type="PackedScene" uid="uid://bs0sj1fdp8ia8" path="res://assets/car/Motorcycle (1).glb" id="8_50wl6"]
+[ext_resource type="PackedScene" uid="uid://dqlf8w8g38si3" path="res://assets/car/Motorcycle.glb" id="9_50wl6"]
+[ext_resource type="PackedScene" uid="uid://hhypknht7vg3" path="res://assets/car/Helicopter.glb" id="10_yqfd4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_amuei"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y3kg0"]
+albedo_color = Color(0, 0.392157, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6to4"]
+material = SubResource("StandardMaterial3D_y3kg0")
+size = Vector3(60, 2, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqfd4"]
+albedo_color = Color(0.350622, 0.813845, 0.912173, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p3yuf"]
+material = SubResource("StandardMaterial3D_yqfd4")
+size = Vector3(100, 40, 1)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_amuei")
+
+[node name="kitima_1" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 2.38617, 0, 0)
+
+[node name="kitima_2" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(0.65, 0, 0, 0, 0.64989, 0.0119793, 0, -0.0119793, 0.64989, 0, 0, 0)
+
+[node name="kitima_3" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(0.609868, 0.00414407, -0.224821, 2.32831e-10, 0.64989, 0.0119793, 0.224859, -0.0112396, 0.609764, 4.74464, 0, 0)
+
+[node name="kitima_4" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(0.58497, -0.00522278, 0.283342, -0.0050497, 0.649594, 0.0223991, -0.283345, -0.0223594, 0.584564, -2.30823, 0, 0)
+
+[node name="kitima_5" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(0.649979, -0.00522278, 0.000274301, 0.00521025, 0.649594, 0.0223623, -0.00045383, -0.0223594, 0.649615, -0.572353, 0.0917375, 2.25973)
+
+[node name="kitima_6" parent="." instance=ExtResource("1_s02n5")]
+transform = Transform3D(0.649979, -0.00522278, 0.000274301, 0.00521025, 0.649594, 0.0223623, -0.00045383, -0.0223594, 0.649615, 3.10947, 0.121251, 2.25715)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.986615, 0.163068, 0, -0.163068, 0.986615, 1.00082, 3.80235, 6.10123)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.951759, -0.19326, -0.238339, -0.0416667, -0.688143, 0.724377, -0.304004, 0.699364, 0.646894, 0.68988, 5.14464, 7.42079)
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0852585, 0.0575466, -0.246297)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_amuei")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_e6to4")
+
+[node name="Small Trees" parent="Ground" instance=ExtResource("3_e6to4")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, -12.59, 0, -10.0681)
+
+[node name="Small Trees2" parent="Ground" instance=ExtResource("3_e6to4")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 7.42957, 0, -10.0681)
+
+[node name="Small Trees3" parent="Ground" instance=ExtResource("3_e6to4")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, -5.93257, 0, -15.3325)
+
+[node name="Small Trees4" parent="Ground" instance=ExtResource("3_e6to4")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 4.43067, 0, -15.3325)
+
+[node name="home" type="Node3D" parent="Ground"]
+
+[node name="Brit\'s House" parent="Ground/home" instance=ExtResource("4_xfgwy")]
+transform = Transform3D(-7.86805e-07, 0, -18, 0, 18, 0, 18, 0, -7.86805e-07, 0, 1.28742, -9.58521)
+
+[node name="House with driveway" parent="Ground/home" instance=ExtResource("5_137jn")]
+transform = Transform3D(-8.74228e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.74228e-09, -9.72042, 0, -5.64597)
+
+[node name="Cloud" parent="Ground/home" instance=ExtResource("6_yqfd4")]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -14.8327, 10.0889, -25.7531)
+
+[node name="Cloud3" parent="Ground/home" instance=ExtResource("6_yqfd4")]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 24.6494, 10.0889, -25.7531)
+
+[node name="Cloud2" parent="Ground/home" instance=ExtResource("6_yqfd4")]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 3.6095, 9.66825, -23.6959)
+
+[node name="car" type="Node3D" parent="Ground"]
+
+[node name="CAR Model" parent="Ground/car" instance=ExtResource("6_3xmef")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 8.08146, 0.0463669, -6.10278)
+
+[node name="Root Scene" parent="Ground/car" instance=ExtResource("7_ehoep")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6492, 1.02369, -6.73619)
+
+[node name="Motorcycle (1)" parent="Ground/car" instance=ExtResource("8_50wl6")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 5.25796, 0, -6.57597)
+
+[node name="Motorcycle2" parent="Ground/car" instance=ExtResource("9_50wl6")]
+transform = Transform3D(-0.02, 0, -1.74846e-09, 0, 0.02, 0, 1.74846e-09, 0, -0.02, -4.23898, 0.0207658, -5.92723)
+
+[node name="Helicopter" parent="Ground/car" instance=ExtResource("10_yqfd4")]
+transform = Transform3D(-0.247305, 0, -0.434558, 0, 0.5, 0, 0.434558, 0, -0.247305, 19.5654, -0.0243723, -10.8009)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.180528, 18.2736, -29.0846)
+mesh = SubResource("BoxMesh_p3yuf")
